@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+COMPILED_DIR="./compiled"
+WHITEPAPER_MD="$COMPILED_DIR/whitepaper.md"
+WHITEPAPER_PDF="$COMPILED_DIR/whitepaper.pdf"
+
+SOURCES=(
+  whitepaper/header.md
+  whitepaper/01-executive-summary.md
+  whitepaper/02-the-problem.md
+  whitepaper/03-ooo-framework.md
+  whitepaper/04-ooo-in-practice.md
+  whitepaper/05-cultural-impact.md
+  whitepaper/06-managing-change.md
+  whitepaper/07-comparative-analysis.md
+  whitepaper/08-conclusion.md
+  whitepaper/footer.md
+)
+
+FONTS_DIR="./whitepaper/fonts"
+DMSANS_URL="https://github.com/googlefonts/dm-fonts/raw/main/Sans/Exports/DMSans-Variable.ttf"
+
+mkdir -p "$COMPILED_DIR"
+
+# Fetch DM Sans font if not already present
+if [ ! -f "$FONTS_DIR/DMSans-Variable.ttf" ]; then
+  echo "Fetching DM Sans font..."
+  mkdir -p "$FONTS_DIR"
+  curl -sL "$DMSANS_URL" -o "$FONTS_DIR/DMSans-Variable.ttf"
+  echo "Installed DM Sans font"
+fi
+
+# Concatenate markdown sources with newlines between files
+> "$WHITEPAPER_MD"
+for src in "${SOURCES[@]}"; do
+  cat "$src" >> "$WHITEPAPER_MD"
+  printf '\n' >> "$WHITEPAPER_MD"
+done
+echo "Created $WHITEPAPER_MD"
+
+# Generate PDF
+pandoc "$WHITEPAPER_MD" --pdf-engine=weasyprint --css=whitepaper/style.css -o "$WHITEPAPER_PDF"
+echo "Created $WHITEPAPER_PDF"

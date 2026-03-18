@@ -1,0 +1,173 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("fonts/DMSans-Variable.ttf");
+}
+
+:root {
+  --amaranth: #E40046;
+  --black: #000000;
+  --grey: #939598;
+  --dust-grey: #D1D1D1;
+  --white: #FFFFFF;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 400;
+  font-size: 11pt;
+  line-height: 1.75;
+  color: var(--black);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Headlines */
+
+h1 {
+  font-size: 28pt;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--black);
+  margin-top: 0;
+  margin-bottom: 12pt;
+}
+
+h2 {
+  font-size: 20pt;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--black);
+  margin-top: 28pt;
+  margin-bottom: 10pt;
+}
+
+h3 {
+  font-size: 14pt;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--black);
+  margin-top: 20pt;
+  margin-bottom: 8pt;
+}
+
+h4 {
+  font-size: 12pt;
+  font-weight: 700;
+  color: var(--black);
+  margin-top: 16pt;
+  margin-bottom: 6pt;
+}
+
+/* Body */
+
+p {
+  margin-top: 0;
+  margin-bottom: 10pt;
+  /* color: var(--grey); */
+  color: #717172;
+}
+
+/* Links */
+
+a {
+  color: var(--amaranth);
+  text-decoration: none;
+}
+
+/* Lists */
+
+ul, ol {
+  color: var(--grey);
+  padding-left: 18pt;
+  margin-bottom: 10pt;
+}
+
+li {
+  margin-bottom: 4pt;
+  line-height: 1.7;
+}
+
+/* Horizontal rules */
+
+hr {
+  border: none;
+  border-top: 1px solid var(--dust-grey);
+  margin: 20pt 0;
+}
+
+/* Blockquotes */
+
+blockquote {
+  border-left: 3px solid var(--amaranth);
+  margin: 16pt 0;
+  padding: 8pt 16pt;
+  color: var(--grey);
+  font-style: italic;
+}
+
+/* Code */
+
+code {
+  font-size: 9.5pt;
+  background: #FAFAFA;
+  padding: 1pt 3pt;
+  border: 1px solid var(--dust-grey);
+}
+
+pre {
+  background: #FAFAFA;
+  border: 1px solid var(--dust-grey);
+  padding: 12pt;
+  font-size: 9pt;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+pre code {
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+/* Tables */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10pt;
+  margin-bottom: 12pt;
+}
+
+th {
+  font-weight: 700;
+  text-align: left;
+  color: var(--black);
+  border-bottom: 2px solid var(--black);
+  padding: 6pt 8pt;
+}
+
+td {
+  color: var(--grey);
+  border-bottom: 1px solid var(--dust-grey);
+  padding: 6pt 8pt;
+}
+
+/* Emphasis */
+
+strong {
+  font-weight: 700;
+  color: var(--black);
+}
+
+em {
+  font-style: italic;
+}
+
+/* Page margins */
+
+@page {
+  size: letter;
+  margin: 1in;
+}

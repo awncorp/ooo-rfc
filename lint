@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ERRORS=0
+
+error() {
+  echo "FAIL: $1"
+  ERRORS=$((ERRORS + 1))
+}
+
+# Check that VERSION file exists
+if [ ! -f ./VERSION ]; then
+  error "VERSION file not found"
+  exit 1
+fi
+
+VERSION=$(tr -d '[:space:]' < ./VERSION)
+
+# Check that compiled whitepaper exists
+if [ ! -f ./compiled/whitepaper.md ]; then
+  error "compiled/whitepaper.md not found (run ./build first)"
+  exit 1
+fi
+
+# Check that compiled whitepaper contains the current version
+if ! grep -q "$VERSION" ./compiled/whitepaper.md; then
+  error "compiled/whitepaper.md does not contain version $VERSION"
+fi
+
+# Check that header.md contains the current version
+if ! grep -q "$VERSION" ./whitepaper/header.md; then
+  error "whitepaper/header.md does not contain version $VERSION"
+fi
+
+# Check that all TOC anchors in header.md have matching headings in the compiled output
+while IFS= read -r anchor; do
+  if ! grep -rq "{#$anchor}" ./whitepaper/; then
+    error "TOC anchor #$anchor has no matching heading"
+  fi
+done < <(sed -n 's/.*(\#\([^)]*\)).*/\1/p' ./whitepaper/header.md)
+
+# Check that all source files listed in build exist
+while IFS= read -r src; do
+  if [ ! -f "$src" ]; then
+    error "source file listed in build not found: $src"
+  fi
+done < <(sed -n 's/^[[:space:]]*\(whitepaper\/[^ ]*\.md\).*/\1/p' ./build)
+
+# Check that no section heading is missing an explicit anchor attribute
+while IFS= read -r file; do
+  heading=$(head -1 "$file")
+  if echo "$heading" | grep -q '^# ' && ! echo "$heading" | grep -q '{#'; then
+    error "$file: section heading missing explicit anchor attribute"
+  fi
+done < <(sed -n 's/^[[:space:]]*\(whitepaper\/section-[^ ]*\.md\).*/\1/p' ./build)
+
+if [ "$ERRORS" -gt 0 ]; then
+  echo ""
+  echo "$ERRORS error(s) found"
+  exit 1
+fi
+
+echo "OK"
